@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP - Model Context Protocol | CUBOT BI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav-header {
+            background: var(--bg-dark);
+            padding: 1.5rem 8%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        .hero-small {
+            min-height: 50vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 8%;
+        }
+        .protocol-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+        .protocol-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .context-flow {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+        .step-number {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo">CUBOT BI</a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </nav>
+
+    <section class="hero-small">
+        <div>
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🧠</div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">MCP Protocol</h1>
+            <p style="font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                Model Context Protocol - Empowering AI Agents with Enterprise Context
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">What is MCP?</h2>
+            <p style="font-size: 1.2rem; text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--text-gray);">
+                MCP (Model Context Protocol) is an open standard that enables AI agents to access enterprise data, 
+                tools, and context in a secure, governed manner. CUBOT BI implements MCP to give agents like ChatGPT, 
+                Gemini, and Copilot direct access to your business intelligence.
+            </p>
+
+            <div class="protocol-card">
+                <h3>🎯 The Agentic Context Problem</h3>
+                <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 1rem;">
+                    Traditional AI assistants operate in isolation, lacking access to your enterprise data. 
+                    They can't answer "What were our Q4 sales in the APAC region?" or "Show me customers at risk of churn" 
+                    because they don't have context.
+                </p>
+                <p style="color: var(--text-gray); line-height: 1.8;">
+                    <strong>MCP solves this</strong> by creating a secure bridge between AI agents and CUBOT BI's 
+                    governed data layer, enabling agents to retrieve real-time business context and execute data-driven actions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">MCP Skills & Tools</h2>
+            <p style="text-align: center; margin-bottom: 3rem; color: var(--text-gray);">
+                CUBOT BI exposes enterprise capabilities as MCP "skills" that AI agents can invoke
+            </p>
+
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Query Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Agents can query CUBOT BI using natural language. 
+                        "Show me top 10 customers by revenue" gets translated to SQL and executed securely.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📈</div>
+                    <h3>Visualization Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Generate charts and dashboards on-demand. 
+                        Agents create QuickSight visualizations based on conversation context.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h3>Analysis Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Perform statistical analysis, trend detection, and anomaly identification 
+                        using CUBOT BI's analytical engine.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📝</div>
+                    <h3>Report Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Generate formatted reports with insights, recommendations, and visualizations 
+                        ready for executive consumption.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔔</div>
+                    <h3>Alert Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Set up intelligent alerts based on business rules. 
+                        Agents monitor KPIs and notify stakeholders proactively.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔄</div>
+                    <h3>ETL Skill</h3>
+                    <p style="color: var(--text-gray);">
+                        Trigger data refresh, transformation pipelines, and sync operations 
+                        between CUBOT BI and AWS QuickSight.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">How MCP Works with CUBOT BI</h2>
+            
+            <div class="context-flow">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>User Query</strong>
+                        <p style="color: var(--text-gray); margin: 0.5rem 0 0 0;">
+                            User asks ChatGPT: "What's our customer churn rate this quarter?"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>MCP Context Request</strong>
+                        <p style="color: var(--text-gray); margin: 0.5rem 0 0 0;">
+                            ChatGPT agent invokes CUBOT BI's MCP endpoint to access customer data
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Secure Data Retrieval</strong>
+                        <p style="color: var(--text-gray); margin: 0.5rem 0 0 0;">
+                            CUBOT BI validates permissions, executes query against governed data layer
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <strong>Context Enrichment</strong>
+                        <p style="color: var(--text-gray); margin: 0.5rem 0 0 0;">
+                            RAG engine adds relevant context: historical trends, benchmarks, insights
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <strong>Agent Response</strong>
+                        <p style="color: var(--text-gray); margin: 0.5rem 0 0 0;">
+                            ChatGPT synthesizes data into natural language answer with recommendations
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">AWS QuickSight + MCP Integration</h2>
+            
+            <div class="protocol-card">
+                <h3>🔗 Bidirectional Intelligence</h3>
+                <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 1.5rem;">
+                    MCP enables seamless collaboration between CUBOT BI, AI agents, and AWS QuickSight:
+                </p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">📤 From CUBOT BI to QuickSight</h4>
+                        <ul style="color: var(--text-gray); line-height: 2;">
+                            <li>Agents push analyzed data to QuickSight datasets</li>
+                            <li>Auto-create dashboards based on conversation</li>
+                            <li>Update visualizations with latest insights</li>
+                            <li>Embed QuickSight charts in agent responses</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">📥 From QuickSight to CUBOT BI</h4>
+                        <ul style="color: var(--text-gray); line-height: 2;">
+                            <li>QuickSight anomalies trigger agent investigations</li>
+                            <li>Dashboard interactions feed back to CUBOT BI</li>
+                            <li>User questions in QuickSight answered by agents</li>
+                            <li>Collaborative analysis across platforms</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-card" style="margin-top: 2rem;">
+                <h3>💡 Real-World Example</h3>
+                <p style="color: var(--text-gray); line-height: 1.8;">
+                    <strong>Scenario:</strong> CFO asks Copilot in Teams: "Why did operating expenses spike last month?"
+                </p>
+                <ol style="color: var(--text-gray); line-height: 2; margin: 1rem 0;">
+                    <li>Copilot uses MCP to query CUBOT BI's financial data</li>
+                    <li>CUBOT BI's RAG engine identifies cost drivers and anomalies</li>
+                    <li>Agent generates detailed breakdown with visualizations</li>
+                    <li>Creates QuickSight dashboard showing expense trends</li>
+                    <li>Copilot presents findings with actionable recommendations</li>
+                </ol>
+                <p style="color: var(--text-gray); line-height: 1.8;">
+                    <strong>Result:</strong> CFO gets comprehensive answer in seconds, with interactive dashboard for deeper analysis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-dark); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Enable MCP for Your Agents</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Connect ChatGPT, Gemini, and Copilot to your enterprise data
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn-primary large">Configure MCP</button>
+                <a href="index.html" class="btn-secondary large" style="text-decoration: none; display: inline-block;">Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

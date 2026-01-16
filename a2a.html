@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A - App-to-App Communication | CUBOT BI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav-header {
+            background: var(--bg-dark);
+            padding: 1.5rem 8%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        .hero-small {
+            min-height: 50vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 8%;
+        }
+        .use-case {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+        .use-case h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .benefit-item {
+            text-align: center;
+        }
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo">CUBOT BI</a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </nav>
+
+    <section class="hero-small">
+        <div>
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🔗</div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">A2A Protocol</h1>
+            <p style="font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                App-to-App Communication for Autonomous Agentic Workflows
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">What is A2A?</h2>
+            <p style="font-size: 1.2rem; text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--text-gray);">
+                A2A (App-to-App) enables autonomous AI agents to communicate directly with business applications, 
+                triggering actions, retrieving data, and orchestrating complex workflows without human intervention.
+            </p>
+
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤖</div>
+                    <h3>Autonomous Agents</h3>
+                    <p>AI agents execute tasks independently across multiple applications</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Real-Time Sync</h3>
+                    <p>Instant data synchronization between CUBOT BI and AWS QuickSight</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Secure APIs</h3>
+                    <p>Authenticated, encrypted communication channels</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔄</div>
+                    <h3>Bidirectional Flow</h3>
+                    <p>Two-way data exchange for complete workflow automation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Agentic Use Cases</h2>
+            
+            <div class="use-case">
+                <h3>🎯 Autonomous Dashboard Updates</h3>
+                <p><strong>Scenario:</strong> Sales agent detects anomaly in revenue trends</p>
+                <p><strong>Agentic Action:</strong></p>
+                <ul style="margin: 1rem 0; color: var(--text-gray);">
+                    <li>Agent queries CUBOT BI for detailed transaction data</li>
+                    <li>Analyzes patterns using RAG-powered insights</li>
+                    <li>Automatically updates AWS QuickSight dashboard with new visualizations</li>
+                    <li>Sends alert to stakeholders via Slack/Teams</li>
+                </ul>
+                <div class="code-block">
+POST /api/v1/agent/execute
+{
+  "agent": "sales-monitor",
+  "action": "analyze_anomaly",
+  "data_source": "cubot_bi",
+  "output_target": "quicksight_dashboard",
+  "alert_channels": ["slack", "email"]
+}
+                </div>
+            </div>
+
+            <div class="use-case">
+                <h3>📊 Automated Report Generation</h3>
+                <p><strong>Scenario:</strong> Monthly financial close process</p>
+                <p><strong>Agentic Action:</strong></p>
+                <ul style="margin: 1rem 0; color: var(--text-gray);">
+                    <li>Finance agent triggers data extraction from ERP systems</li>
+                    <li>CUBOT BI processes and validates financial data</li>
+                    <li>Agent generates compliance reports automatically</li>
+                    <li>Publishes to AWS QuickSight for executive review</li>
+                </ul>
+                <div class="code-block">
+POST /api/v1/agent/workflow
+{
+  "workflow": "monthly_close",
+  "steps": [
+    {"action": "extract", "source": "erp"},
+    {"action": "validate", "engine": "cubot_bi"},
+    {"action": "generate_report", "format": "pdf"},
+    {"action": "publish", "target": "quicksight"}
+  ]
+}
+                </div>
+            </div>
+
+            <div class="use-case">
+                <h3>🔍 Predictive Analytics Pipeline</h3>
+                <p><strong>Scenario:</strong> Customer churn prediction</p>
+                <p><strong>Agentic Action:</strong></p>
+                <ul style="margin: 1rem 0; color: var(--text-gray);">
+                    <li>ML agent fetches customer behavior data from CUBOT BI</li>
+                    <li>Runs predictive models on historical patterns</li>
+                    <li>Identifies high-risk customers automatically</li>
+                    <li>Creates targeted retention campaigns in QuickSight</li>
+                </ul>
+                <div class="code-block">
+POST /api/v1/agent/predict
+{
+  "model": "churn_prediction",
+  "data_source": "cubot_bi.customer_360",
+  "features": ["usage_trend", "support_tickets", "payment_history"],
+  "action": "create_campaign",
+  "visualization": "quicksight_dashboard"
+}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">AWS QuickSight Integration</h2>
+            
+            <div class="arch-layer" style="margin: 2rem 0;">
+                <h3>🔄 Seamless Data Flow</h3>
+                <div class="arch-items">
+                    <span>CUBOT BI Data Lake</span>
+                    <span>→</span>
+                    <span>A2A API Gateway</span>
+                    <span>→</span>
+                    <span>AWS QuickSight</span>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Key Integration Features</h3>
+                <ul style="color: var(--text-gray); line-height: 2;">
+                    <li><strong>Direct Dataset Sync:</strong> Real-time data push from CUBOT BI to QuickSight datasets</li>
+                    <li><strong>Automated Refresh:</strong> Agents trigger QuickSight data refresh on schedule or event</li>
+                    <li><strong>Dynamic Dashboards:</strong> Create and modify QuickSight dashboards programmatically</li>
+                    <li><strong>Embedded Analytics:</strong> Embed QuickSight visualizations in CUBOT BI interface</li>
+                    <li><strong>Alert Integration:</strong> QuickSight anomaly detection triggers CUBOT BI agents</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-dark); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Enable A2A?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Connect your agentic workflows with CUBOT BI and AWS QuickSight
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn-primary large">Get API Access</button>
+                <a href="index.html" class="btn-secondary large" style="text-decoration: none; display: inline-block;">Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP UI - Interactive AI Interface | CUBOT BI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav-header {
+            background: var(--bg-dark);
+            padding: 1.5rem 8%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .back-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+        .hero-small {
+            min-height: 50vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 8%;
+        }
+        .ui-demo {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 3rem 0;
+        }
+        .demo-header {
+            background: var(--bg-dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .demo-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+        }
+        .demo-dot:nth-child(2) { background: #ffbd2e; }
+        .demo-dot:nth-child(3) { background: #27c93f; }
+        .chat-container {
+            padding: 2rem;
+            min-height: 400px;
+            background: #f8fafc;
+        }
+        .chat-message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .user-avatar {
+            background: var(--accent);
+        }
+        .agent-avatar {
+            background: var(--success);
+        }
+        .message-content {
+            flex: 1;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .message-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .chart-preview {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .showcase-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .showcase-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <div class="nav-content">
+            <a href="index.html" class="nav-logo">CUBOT BI</a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </nav>
+
+    <section class="hero-small">
+        <div>
+            <div style="font-size: 4rem; margin-bottom: 1rem;">💬</div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">MCP UI</h1>
+            <p style="font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                Interactive AI Interface - Conversational Business Intelligence
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">What is MCP UI?</h2>
+            <p style="font-size: 1.2rem; text-align: center; max-width: 900px; margin: 0 auto 3rem; color: var(--text-gray);">
+                MCP UI transforms business intelligence into natural conversations. Ask questions in plain English, 
+                get instant insights with visualizations, and collaborate with AI agents that understand your business context.
+            </p>
+
+            <div class="ui-demo">
+                <div class="demo-header">
+                    <div class="demo-dot"></div>
+                    <div class="demo-dot"></div>
+                    <div class="demo-dot"></div>
+                    <span style="margin-left: 1rem; font-weight: 600;">CUBOT BI - Agentic Chat</span>
+                </div>
+                <div class="chat-container">
+                    <div class="chat-message">
+                        <div class="message-avatar user-avatar">👤</div>
+                        <div class="message-content">
+                            <div class="message-label">You</div>
+                            <p style="margin: 0; color: var(--text-gray);">
+                                Show me revenue trends for Q4 2024 by region
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="chat-message">
+                        <div class="message-avatar agent-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-label">CUBOT Agent</div>
+                            <p style="margin: 0 0 1rem 0; color: var(--text-gray);">
+                                I've analyzed Q4 2024 revenue across all regions. Here are the key insights:
+                            </p>
+                            <ul style="color: var(--text-gray); line-height: 1.8;">
+                                <li><strong>APAC:</strong> $12.4M (+18% YoY) - Strongest growth</li>
+                                <li><strong>EMEA:</strong> $9.8M (+12% YoY) - Steady performance</li>
+                                <li><strong>Americas:</strong> $15.2M (+8% YoY) - Largest market</li>
+                            </ul>
+                            <div class="chart-preview">
+                                📊 <strong>Interactive Chart Generated</strong> - Click to open in AWS QuickSight
+                                <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--text-gray);">
+                                    Bar chart showing regional revenue comparison with trend lines
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-message">
+                        <div class="message-avatar user-avatar">👤</div>
+                        <div class="message-content">
+                            <div class="message-label">You</div>
+                            <p style="margin: 0; color: var(--text-gray);">
+                                What's driving the APAC growth?
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="chat-message">
+                        <div class="message-avatar agent-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-label">CUBOT Agent</div>
+                            <p style="margin: 0 0 1rem 0; color: var(--text-gray);">
+                                Analyzing APAC performance drivers using RAG-powered insights:
+                            </p>
+                            <ul style="color: var(--text-gray); line-height: 1.8;">
+                                <li><strong>New Customer Acquisition:</strong> +45% (2,340 new accounts)</li>
+                                <li><strong>Product Mix:</strong> Enterprise tier adoption up 62%</li>
+                                <li><strong>Market Expansion:</strong> Launched in 3 new countries</li>
+                            </ul>
+                            <p style="margin: 1rem 0 0 0; color: var(--text-gray);">
+                                💡 <strong>Recommendation:</strong> Replicate APAC's enterprise sales strategy in EMEA for similar growth.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Key Features</h2>
+            
+            <div class="feature-showcase">
+                <div class="showcase-card">
+                    <div class="showcase-icon">🗣️</div>
+                    <h3>Natural Language Queries</h3>
+                    <p style="color: var(--text-gray);">
+                        Ask questions like you would to a colleague. No SQL, no technical jargon - just plain English.
+                    </p>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-icon">📊</div>
+                    <h3>Instant Visualizations</h3>
+                    <p style="color: var(--text-gray);">
+                        Agents automatically generate charts, graphs, and dashboards based on your questions.
+                    </p>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-icon">🔍</div>
+                    <h3>Contextual Follow-ups</h3>
+                    <p style="color: var(--text-gray);">
+                        Agents remember conversation history and provide contextually relevant answers.
+                    </p>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-icon">🎯</div>
+                    <h3>Proactive Insights</h3>
+                    <p style="color: var(--text-gray);">
+                        Agents surface anomalies, trends, and recommendations without being asked.
+                    </p>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-icon">🔗</div>
+                    <h3>QuickSight Integration</h3>
+                    <p style="color: var(--text-gray);">
+                        Seamlessly create and embed AWS QuickSight dashboards in conversations.
+                    </p>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-icon">👥</div>
+                    <h3>Collaborative Analysis</h3>
+                    <p style="color: var(--text-gray);">
+                        Share conversations, insights, and dashboards with team members instantly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Agentic Capabilities</h2>
+            
+            <div class="protocol-card" style="background: white; padding: 2.5rem; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 2rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">🤖 Multi-Agent Orchestration</h3>
+                <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 1.5rem;">
+                    MCP UI coordinates multiple specialized agents to handle complex queries:
+                </p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="padding: 1.5rem; background: var(--bg-light); border-radius: 8px;">
+                        <strong style="color: var(--primary);">📈 Analytics Agent</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: var(--text-gray); font-size: 0.95rem;">
+                            Performs statistical analysis, trend detection, and forecasting
+                        </p>
+                    </div>
+                    <div style="padding: 1.5rem; background: var(--bg-light); border-radius: 8px;">
+                        <strong style="color: var(--primary);">🎨 Visualization Agent</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: var(--text-gray); font-size: 0.95rem;">
+                            Creates optimal charts and dashboards for data presentation
+                        </p>
+                    </div>
+                    <div style="padding: 1.5rem; background: var(--bg-light); border-radius: 8px;">
+                        <strong style="color: var(--primary);">💡 Insight Agent</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: var(--text-gray); font-size: 0.95rem;">
+                            Generates recommendations and actionable business insights
+                        </p>
+                    </div>
+                    <div style="padding: 1.5rem; background: var(--bg-light); border-radius: 8px;">
+                        <strong style="color: var(--primary);">🔔 Alert Agent</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: var(--text-gray); font-size: 0.95rem;">
+                            Monitors KPIs and notifies users of important changes
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="protocol-card" style="background: white; padding: 2.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">☁️ AWS QuickSight Deep Integration</h3>
+                <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 1.5rem;">
+                    MCP UI provides seamless integration with AWS QuickSight:
+                </p>
+                
+                <ul style="color: var(--text-gray); line-height: 2;">
+                    <li><strong>Embedded Dashboards:</strong> View QuickSight dashboards directly in chat interface</li>
+                    <li><strong>Natural Language to QuickSight:</strong> "Create a dashboard for sales performance" → Auto-generated QuickSight dashboard</li>
+                    <li><strong>Interactive Exploration:</strong> Click on chart elements to drill down and ask follow-up questions</li>
+                    <li><strong>Real-time Collaboration:</strong> Share QuickSight insights with team via chat</li>
+                    <li><strong>Automated Refresh:</strong> Agents update QuickSight datasets based on conversation needs</li>
+                    <li><strong>Cross-platform Alerts:</strong> QuickSight anomalies trigger agent notifications in MCP UI</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Use Cases</h2>
+            
+            <div style="display: grid; gap: 2rem;">
+                <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">📊 Executive Briefings</h3>
+                    <p style="color: var(--text-gray); line-height: 1.8;">
+                        <strong>Scenario:</strong> CEO asks "Give me a business overview for the board meeting"
+                    </p>
+                    <p style="color: var(--text-gray); line-height: 1.8; margin-top: 1rem;">
+                        <strong>Agent Response:</strong> Generates comprehensive briefing with revenue trends, 
+                        key metrics, market insights, and QuickSight dashboard - all in conversational format.
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">🔍 Ad-hoc Analysis</h3>
+                    <p style="color: var(--text-gray); line-height: 1.8;">
+                        <strong>Scenario:</strong> Sales manager asks "Why did deal velocity drop in Q3?"
+                    </p>
+                    <p style="color: var(--text-gray); line-height: 1.8; margin-top: 1rem;">
+                        <strong>Agent Response:</strong> Analyzes pipeline data, identifies bottlenecks, 
+                        creates funnel visualization in QuickSight, and suggests corrective actions.
+                    </p>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">⚡ Real-time Monitoring</h3>
+                    <p style="color: var(--text-gray); line-height: 1.8;">
+                        <strong>Scenario:</strong> Operations team monitors "Show me system performance metrics"
+                    </p>
+                    <p style="color: var(--text-gray); line-height: 1.8; margin-top: 1rem;">
+                        <strong>Agent Response:</strong> Streams live metrics, alerts on anomalies, 
+                        creates real-time QuickSight dashboard, and recommends scaling actions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-dark); color: white;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Experience MCP UI</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Transform your business intelligence with conversational AI
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn-primary large">Try Demo</button>
+                <a href="index.html" class="btn-secondary large" style="text-decoration: none; display: inline-block;">Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
